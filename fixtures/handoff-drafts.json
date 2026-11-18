@@ -1,0 +1,478 @@
+[
+  {
+    "title": "APRN independent practice + Schedule II prescribing",
+    "numbers": "SB 1016 / HB 1635 (2026)",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "scope",
+    "status": "proposed",
+    "urgency": "high",
+    "statusText": "Died 2026; expected back in 2027",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": true,
+    "type": "bill"
+  },
+  {
+    "title": "CRNA independent practice",
+    "numbers": "SB 1247 (2026)",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "scope",
+    "status": "proposed",
+    "urgency": "high",
+    "statusText": "Died 2026 (Senate committee only); expected back 2027",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": true,
+    "type": "bill"
+  },
+  {
+    "title": "Optometric surgery expansion",
+    "numbers": "HB 2897 vs. HB 2999 (2026)",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "scope",
+    "status": "proposed",
+    "urgency": "high",
+    "statusText": "Died 2026; incoming Speaker pledged it as the first House bill of 2027",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": true,
+    "type": "bill"
+  },
+  {
+    "title": "Physician noncompete reform (Missouri Rural Doctors Act)",
+    "numbers": "HB 2979 / SB 1396 (2026)",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "workforce",
+    "status": "proposed",
+    "urgency": "high",
+    "statusText": "Died 2026; MAOPS top priority for 2027",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": true,
+    "type": "bill"
+  },
+  {
+    "title": "Periodontal EFDA dental rule",
+    "numbers": "MO Dental Board rule",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "scope",
+    "status": "rule",
+    "urgency": "high",
+    "statusText": "Proposed rule published Sept 15, 2026; comments closed Oct 15; hygienists' lawsuit filed Sept 29",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "agency_rule"
+  },
+  {
+    "title": "Healthcare omnibus (prior-auth API, workplace violence, pricing, maternal health)",
+    "numbers": "HB 2372",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "regulation",
+    "status": "enacted",
+    "urgency": "high",
+    "statusText": "Signed July 13, 2026; effective Aug 28, 2026",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "bill"
+  },
+  {
+    "title": "Pharmacist test-and-treat + opioid alternatives + OTC ivermectin/HCQ",
+    "numbers": "SB 878",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "scope",
+    "status": "enacted",
+    "urgency": "high",
+    "statusText": "Signed July 13, 2026; effective Aug 28, 2026",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "bill"
+  },
+  {
+    "title": "PA Compact + telemedicine reciprocity",
+    "numbers": "HB 2974 (+ SB 1233)",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "scope",
+    "status": "enacted",
+    "urgency": "medium",
+    "statusText": "Signed July 13, 2026; effective Aug 28, 2026",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "bill"
+  },
+  {
+    "title": "Physician title protection",
+    "numbers": "HB 2556 (2026)",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "regulation",
+    "status": "proposed",
+    "urgency": "medium",
+    "statusText": "Died; never heard",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": true,
+    "type": "bill"
+  },
+  {
+    "title": "PA master collaborative practice agreements",
+    "numbers": "HB 2749 (2026)",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "scope",
+    "status": "proposed",
+    "urgency": "medium",
+    "statusText": "Died; likely back 2027",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": true,
+    "type": "bill"
+  },
+  {
+    "title": "Hospital anti-steering / anti-tiering",
+    "numbers": "HB 3088 / SB 1644 (2026)",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "workforce",
+    "status": "proposed",
+    "urgency": "medium",
+    "statusText": "Died 2026",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": true,
+    "type": "bill"
+  },
+  {
+    "title": "Born-Alive Abortion Survivors Protection Act",
+    "numbers": "SB 999 / HB 1667",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "regulation",
+    "status": "enacted",
+    "urgency": "medium",
+    "statusText": "Signed July 13, 2026; effective Aug 28, 2026",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "bill"
+  },
+  {
+    "title": "Naturopathic licensure",
+    "numbers": "HB 2159 (2026)",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "scope",
+    "status": "proposed",
+    "urgency": "low",
+    "statusText": "Died; never moved",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": true,
+    "type": "bill"
+  },
+  {
+    "title": "State income tax repeal ballot question",
+    "numbers": "HJR 173 (Amendment 5)",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "regulation",
+    "status": "proposed",
+    "urgency": "low",
+    "statusText": "Defeated Aug 4, 2026 (83%–16%). Candidate to retire at launch",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": true,
+    "type": "ballot_measure"
+  },
+  {
+    "title": "Abortion and minors' gender-transition care amendment",
+    "numbers": "Amendment 3 (Nov 2026)",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "publichealth",
+    "status": "proposed",
+    "urgency": "watch",
+    "statusText": "Defeated Nov 3, 2026; certification pending",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": true,
+    "type": "ballot_measure"
+  },
+  {
+    "title": "Dentist and Dental Hygienist Licensure Compact",
+    "numbers": "SB 1233 (compact provisions)",
+    "jurisdiction": "mo",
+    "year": 2026,
+    "category": "regulation",
+    "status": "enacted",
+    "urgency": "watch",
+    "statusText": "Signed July 13, 2026",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "bill"
+  },
+  {
+    "title": "Medicare Physician Fee Schedule CY 2027 final rule",
+    "numbers": "CMS-1848-F",
+    "jurisdiction": "federal",
+    "year": 2026,
+    "category": "payment",
+    "status": "rule",
+    "urgency": "high",
+    "statusText": "",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "cms_rule"
+  },
+  {
+    "title": "Improving Seniors' Timely Access to Care Act (MA prior auth)",
+    "numbers": "H.R. 3514 / S. 1816",
+    "jurisdiction": "federal",
+    "year": 2026,
+    "category": "payment",
+    "status": "active",
+    "urgency": "high",
+    "statusText": "",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "federal_bill"
+  },
+  {
+    "title": "Patients First Act (permanent Medicare pay update)",
+    "numbers": "H.R. 9693",
+    "jurisdiction": "federal",
+    "year": 2026,
+    "category": "payment",
+    "status": "proposed",
+    "urgency": "high",
+    "statusText": "",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "federal_bill"
+  },
+  {
+    "title": "WISeR Medicare prior-auth pilot",
+    "numbers": "CMMI model",
+    "jurisdiction": "federal",
+    "year": 2026,
+    "category": "payment",
+    "status": "rule",
+    "urgency": "high",
+    "statusText": "",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "executive_action"
+  },
+  {
+    "title": "OBBBA Medicaid work requirements and coverage cuts",
+    "numbers": "Public Law 119-21",
+    "jurisdiction": "federal",
+    "year": 2026,
+    "category": "payment",
+    "status": "enacted",
+    "urgency": "high",
+    "statusText": "",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "federal_bill"
+  },
+  {
+    "title": "Medicaid provider tax restrictions",
+    "numbers": "CMS-2452-P",
+    "jurisdiction": "federal",
+    "year": 2026,
+    "category": "payment",
+    "status": "proposed",
+    "urgency": "high",
+    "statusText": "",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "cms_rule"
+  },
+  {
+    "title": "MA prior-auth reforms CY 2026",
+    "numbers": "CMS-4208-F",
+    "jurisdiction": "federal",
+    "year": 2026,
+    "category": "regulation",
+    "status": "rule",
+    "urgency": "medium",
+    "statusText": "",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "cms_rule"
+  },
+  {
+    "title": "Resident Physician Shortage Reduction Act",
+    "numbers": "H.R. 4731 / S. 2439",
+    "jurisdiction": "federal",
+    "year": 2026,
+    "category": "workforce",
+    "status": "active",
+    "urgency": "medium",
+    "statusText": "",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "federal_bill"
+  },
+  {
+    "title": "REDI Act (resident loan deferment)",
+    "numbers": "S. 942 / H.R. 2028",
+    "jurisdiction": "federal",
+    "year": 2026,
+    "category": "workforce",
+    "status": "proposed",
+    "urgency": "medium",
+    "statusText": "",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "federal_bill"
+  },
+  {
+    "title": "Stark / Anti-Kickback modernization",
+    "numbers": "Working group",
+    "jurisdiction": "federal",
+    "year": 2026,
+    "category": "regulation",
+    "status": "proposed",
+    "urgency": "low",
+    "statusText": "",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "executive_action"
+  },
+  {
+    "title": "SAVE Act (health-worker violence)",
+    "numbers": "H.R. 2663 / S. 2768",
+    "jurisdiction": "federal",
+    "year": 2026,
+    "category": "workforce",
+    "status": "proposed",
+    "urgency": "low",
+    "statusText": "",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "federal_bill"
+  },
+  {
+    "title": "Medicare Physician Fee Schedule CY 2026",
+    "numbers": "CMS-1832-F",
+    "jurisdiction": "federal",
+    "year": 2026,
+    "category": "payment",
+    "status": "rule",
+    "urgency": "watch",
+    "statusText": "",
+    "summary": "",
+    "specialties": [
+      "all"
+    ],
+    "steps": [],
+    "closed": false,
+    "type": "cms_rule"
+  }
+]

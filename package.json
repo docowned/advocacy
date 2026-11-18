@@ -1,0 +1,14 @@
+{
+  "name": "docowned-missouri-advocacy",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node checker.mjs",
+    "test": "node --test",
+    "import-drafts": "node import-drafts.mjs"
+  }
+}

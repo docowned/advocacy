@@ -1,0 +1,20 @@
+[
+  {
+    "id":"demo-mo-scope","state":"published","demo":true,"jurisdiction":"mo","year":2027,
+    "numbers":"DEMO HB 100","title":"Optometric procedure scope","category":"scope","status":"active","urgency":"high",
+    "specialties":["ophthalmology","surgery"],"statusText":"Illustrative committee review. No hearing is listed for this sample.",
+    "summary":"This sample shows how MSMA can summarize a proposal that changes which eye procedures may be performed under an optometry license.",
+    "impact":"Missouri eye care teams could use this section to describe changes in referral protocols, training requirements, and patient access.",
+    "allies":"Editors can list organizations after confirming their position.",
+    "official":"https://house.mo.gov/","source":"https://house.mo.gov/",
+    "steps":[{"type":"read","text":"Check the Missouri House for the official bill and any substitute.","url":"https://house.mo.gov/"},{"type":"find_legislator","text":"Identify your state representative."},{"type":"join_org","text":"Review MSMA’s guidance before taking action.","url":"https://www.msma.org/"}]
+  },
+  {
+    "id":"demo-federal-payment","state":"published","demo":true,"jurisdiction":"federal","year":2027,
+    "numbers":"DEMO CMS RULE","title":"Medicare payment policy","category":"payment","status":"rule","urgency":"medium",
+    "specialties":["all"],"statusText":"Illustrative Medicare rule. No comment deadline is listed for this sample.",
+    "summary":"This sample shows how to summarize a federal rule that affects payment or reporting for physician services.",
+    "official":"https://www.cms.gov/","source":"https://www.cms.gov/",
+    "steps":[{"type":"read","text":"Find the official fee schedule materials.","url":"https://www.cms.gov/medicare/payment/fee-schedules/physician"},{"type":"public_comment","text":"Use the docket to confirm whether comments are open.","url":"https://www.regulations.gov/"},{"type":"other","text":"Review the potential effects with your practice manager."}]
+  }
+]

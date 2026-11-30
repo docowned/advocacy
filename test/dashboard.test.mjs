@@ -19,9 +19,10 @@ try{
     assert.match(r.headers.get('Set-Cookie'),/HttpOnly; SameSite=Strict/);
     return r.headers.get('Set-Cookie').split(';')[0];
   };
-  assert.equal((await api('dashboard')).status,401);
+  assert.equal((await api('dashboard')).status,200);
   assert.equal((await api('login','',{code:viewer},'https://third.example')).status,403);
-  const member=await login(viewer), admin=await login(editor);
+  assert.equal((await api('login','',{code:viewer})).status,401);
+  const member='', admin=await login(editor);
   assert.equal((await api('editor',member)).status,403);
   assert.equal((await api('editor/bill',member,{})).status,403);
   const start={state:'draft',title:'Test optometry bill',numbers:'HB 99',year:2027,jurisdiction:'mo',type:'bill',category:'scope',status:'active',urgency:'medium'};
@@ -47,7 +48,15 @@ try{
   const shell=await fetch(origin+'/bills/'+rec.id);
   assert.equal(shell.headers.get('cache-control'),'private, no-store');
   assert.equal(shell.headers.get('x-robots-tag'),'noindex, nofollow, noarchive');
-  await api('logout',member,{});
-  assert.equal((await api('dashboard',member)).status,401);
+  await api('logout',admin,{});
+  assert.equal((await api('editor',admin)).status,403);
+  assert.equal((await api('dashboard')).status,200);
+  assert.equal((await fetch(origin+'/advocacy/admin')).status,200);
+  assert.equal((await fetch(origin+'/advocacy/api/dashboard')).status,200);
+  assert.equal((await fetch(origin+'/advocacy/app.js')).status,200);
+  assert.equal((await fetch(origin+'/api/dispatch?__path=api%2Fdashboard')).status,200);
+  assert.equal((await fetch(origin+'/advocacy/api/cron')).status,401);
+  for(let i=0;i<12;i++)assert.equal((await api('login','',{code:'invalid'})).status,401);
+  assert.equal((await api('login','',{code:editor})).status,429);
   console.log('Passed: access, editor roles, CSRF, publication, validation, draft privacy, conflict protection, history, retirement, hide, protected caching, logout.');
 }finally{proc.kill();}

@@ -3,12 +3,15 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": "22.x"
   },
   "scripts": {
     "start": "node server.mjs",
     "check": "node checker.mjs",
     "test": "node --test",
-    "import-drafts": "node import-drafts.mjs"
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
   }
 }

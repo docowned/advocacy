@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {"api/dispatch.mjs": {"includeFiles": "{public/**,fixtures/**}", "maxDuration": 300}},
+  "redirects": [{"source":"/","destination":"/advocacy","permanent":false}],
+  "rewrites": [
+    {"source":"/advocacy","destination":"/api/dispatch?__path="},
+    {"source":"/advocacy/:path*","destination":"/api/dispatch?__path=:path*"}
+  ],
+  "crons": [{"path":"/advocacy/api/cron","schedule":"0 12 * * *"}]
+}

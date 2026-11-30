@@ -1,5 +1,7 @@
 import {specialties,categories,statuses,urgencies,types,actions,tabs,active,session,centralDay,safeLink,resources,professions} from './model.js';
 const el=document.querySelector('#app');
+const base='/advocacy';
+const currentPath=location.pathname.replace(/^\/advocacy(?=\/|$)/,'')||'/';
 const params=new URLSearchParams(location.search);
 const embedded=params.get('embed')==='1';
 if(embedded) document.body.classList.add('embedded');
@@ -9,24 +11,24 @@ const set=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}cat
 const pretty=value=>value?new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:value.length===10?'UTC':'America/Chicago'}).format(new Date(value)):'—';
 const options=(choices,value)=>Object.entries(choices).map(([key,label])=>`<option value="${esc(key)}" ${key===value?'selected':''}>${esc(label)}</option>`).join('');
 const link=(label,url,cls='')=>safeLink(url)?`<a class="${cls}" href="${esc(safeLink(url))}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`:'';
-const record=id=>'/bills/'+encodeURIComponent(id)+(embedded?'?embed=1':'');
-const route=path=>path+(embedded?'?embed=1':'');
+const record=id=>base+'/bills/'+encodeURIComponent(id)+(embedded?'?embed=1':'');
+const route=path=>base+path+(embedded?'?embed=1':'');
 const pills=(label,key='')=>`<span class="pill ${esc(key)}">${esc(label)}</span>`;
 const message=error=>error?.message || 'Please try again.';
 async function api(path,payload){
-  const response=await fetch('/api/'+path,payload===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const response=await fetch(base+'/api/'+path,payload===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   const data=await response.json();
   if(!response.ok) throw Error(data.error);
   return data;
 }
 function frame(content,role=''){
-  el.innerHTML=`<header class="top"><div class="shell"><a class="wordmark" href="/">MSMA<span>Member Advocacy</span></a><nav class="row">${role==='editor'?'<a href="/admin">Editor workspace</a>':''}${role?'<button class="link" id="signout">Sign out</button>':''}</nav></div></header>${content}
-  <footer class="footer"><div class="shell row"><span>Powered by DocOwned</span><a class="standalone" href="/about">About and sources</a></div></footer>`;
+  el.innerHTML=`<header class="top"><div class="shell"><a class="wordmark" href="/advocacy">MSMA<span>Physician Advocacy</span></a><nav class="row"><a href="/advocacy/admin">Editor workspace</a>${role?'<button class="link" id="signout">Sign out</button>':''}</nav></div></header>${content}
+  <footer class="footer"><div class="shell row"><span>Powered by DocOwned</span><a class="standalone" href="/advocacy/about">About and sources</a></div></footer>`;
   document.querySelector('#signout')?.addEventListener('click',async()=>{await api('logout',{});location.reload();});
 }
 function showAccessForm(){
-  frame(`<main id="main" class="panel login"><span class="badge">Members only</span><h1>Missouri Physician Advocacy</h1><p>Enter the access code provided by DocOwned to view legislative updates and physician actions.</p>
-  <form id="login"><label>DocOwned access code<input name="code" type="password" autocomplete="current-password" required maxlength="256"></label><button class="primary">Open dashboard</button><div class="error" role="alert"></div></form></main>`);
+  frame(`<main id="main" class="panel login"><span class="badge">Editor access</span><h1>Missouri Physician Advocacy</h1><p>Enter your editor access code to manage legislative records. The public dashboard does not require sign-in.</p>
+  <form id="login"><label>DocOwned access code<input name="code" type="password" autocomplete="current-password" required maxlength="256"></label><button class="primary">Sign in</button><div class="error" role="alert"></div></form></main>`);
   document.querySelector('#login')?.addEventListener('submit',async event=>{
     event.preventDefault();
     try{await api('login',{code:new FormData(event.target).get('code')});location.reload();}
@@ -38,7 +40,7 @@ function lookup(role){
   frame(`<main id="main" class="shell content"><section class="panel"><h1>Find my legislators</h1><p>Use the official directories to look up your districts and contact details.</p>${lookupLinks()}<a href="${route('/')}">Back to dashboard</a></section></main>`,role);
 }
 function about(role){
-  frame(`<main id="main" class="shell content"><article class="panel"><h1>About the dashboard</h1><p>MSMA editors select Missouri and federal items affecting care in Missouri, verify status against official records, and publish member guidance.</p><p>Use each card’s verification source and official record to confirm hearing times and deadlines before acting. This service provides legislative information and does not provide legal advice.</p><a href="/">Back to dashboard</a></article></main>`,role);
+  frame(`<main id="main" class="shell content"><article class="panel"><h1>About the dashboard</h1><p>MSMA editors select Missouri and federal items affecting care in Missouri, verify status against official records, and publish member guidance.</p><p>Use each card’s verification source and official record to confirm hearing times and deadlines before acting. This service provides legislative information and does not provide legal advice.</p><a href="/advocacy">Back to dashboard</a></article></main>`,role);
 }
 const resourceSections=()=>Object.entries(Object.groupBy(resources,entry=>entry[0])).map(([group,items])=>`<article class="panel"><h3>${esc(group)}</h3><ul>${items.map(([,name,role,url])=>`<li>${link(name,url)} <span class="small">${esc(role)}</span></li>`).join('')}</ul></article>`).join('');
 function scopeTable(rows){
@@ -71,10 +73,10 @@ async function dashboard(role){
   const data=await api('dashboard');
   const cfg=data.settings;
   const stars=new Set(get('advocacy-watch',[]));
-  const chosen=location.pathname.match(/^\/bills\/([a-z0-9-]+)$/)?.[1] || params.get('bill');
+  const chosen=currentPath.match(/^\/bills\/([a-z0-9-]+)$/)?.[1] || params.get('bill');
   let target;
   if(chosen){try{target=(await api('bill/'+encodeURIComponent(chosen))).bill;}catch{}}
-  const filters={tab:params.get('tab')||'all',specialty:params.get('specialty')||get('advocacy-specialty','all'),category:params.get('category')||'',status:params.get('status')||'',urgency:params.get('urgency')||'',q:params.get('q')||'',sort:params.get('sort')||'priority',metric:params.get('metric')||''};
+  const filters={tab:params.get('tab')||'mo',specialty:params.get('specialty')||get('advocacy-specialty','all'),category:params.get('category')||'',status:params.get('status')||'',urgency:params.get('urgency')||'',q:params.get('q')||'',sort:params.get('sort')||'priority',metric:params.get('metric')||''};
   for(const [key,values] of Object.entries({tab:tabs,specialty:specialties,category:categories,status:statuses,urgency:urgencies,sort:{priority:1,recent:1,number:1}})) if(filters[key]&&!Object.hasOwn(values,filters[key])) filters[key]=key==='tab'||key==='specialty'?'all':key==='sort'?'priority':'';
   const today=centralDay();
   const sixMonths=new Date(today+'T12:00:00Z');
@@ -196,7 +198,7 @@ async function admin(){
   const cfg=data.settings;
   const staleDate=Date.now()-session(cfg.calendar).staleDays*86400000;
   const stale=data.bills.filter(b=>b.state==='published'&&active(b)&&(!b.verified||Date.parse(b.verified)<staleDate));
-  frame(`<main id="main" class="shell content"><h1>Editor workspace</h1><p><a href="/">Member dashboard</a></p>
+  frame(`<main id="main" class="shell content"><h1>Editor workspace</h1><p><a href="/advocacy">Public dashboard</a></p>
   <div class="editor-layout"><div class="editor-list">
   <section class="panel"><h2>Check status</h2><p class="small">${data.lastRun?'Last check · '+pretty(data.lastRun.at):'No checker run recorded'}</p>
   ${data.lastRun?`<p>${esc(JSON.parse(data.lastRun.content).summary)}</p>`:''}
@@ -231,7 +233,7 @@ async function admin(){
     ${area('Who are MSMA’s allies','allies',bill.allies)}
     <div class="grid">${[['Official record','official',bill.official],['Verification source','source',proposal?.source||bill.source],['Bill text','billText',bill.billText],['Fiscal note','fiscal',bill.fiscal],['Sponsor name(s)','sponsors',bill.sponsors],['Sponsor page','sponsorUrl',bill.sponsorUrl],['Committee','committee',bill.committee],['Committee page','committeeUrl',bill.committeeUrl],['Related bill slugs, separated by commas','related',bill.related],['Open States bill ID (ocd-bill/UUID)','externalId',bill.externalId]].map(([label,key,value])=>field(label,key,value,['official','source','billText','fiscal','sponsorUrl','committeeUrl'].includes(key)?'url':'text',1000)).join('')}
     ${['introduced','lastAction','hearing','effective','comment','enactedOn'].map(key=>field(humanDate(key),key,key==='lastAction'?proposal?.date||bill[key]:key==='hearing'&&proposal?.hearingKnown?proposal.hearing:bill[key],'date')).join('')}</div>
-    <div class="row">${!bill.state||bill.state==='draft'?'<button value="draft">Save draft</button>':''}<button class="primary" value="published">${proposal?'Approve and publish':'Publish bill'}</button>${bill.state==='published'?'<button value="retired">Retire bill</button>':''}${['published','retired'].includes(bill.state)?'<button value="hidden">Hide from members</button>':''}<span class="error" role="status"></span></div>
+    <div class="row">${!bill.state||bill.state==='draft'?'<button value="draft">Save draft</button>':''}<button class="primary" value="published">${proposal?'Approve and publish':'Publish bill'}</button>${bill.state==='published'?'<button value="retired">Retire bill</button>':''}${['published','retired'].includes(bill.state)?'<button value="hidden">Hide from public</button>':''}<span class="error" role="status"></span></div>
     </form>`;
     editor.querySelector('form').addEventListener('submit',async event=>{
       event.preventDefault();
@@ -271,13 +273,12 @@ async function admin(){
 }
 try{
   const user=await api('session');
-  if(!user.role) showAccessForm();
-  else if(location.pathname==='/admin'){
+  if(currentPath==='/admin'){
     if(user.role==='editor') await admin();
-    else frame('<main id="main" class="shell content"><h1>Editor access required</h1><a href="/">Back to dashboard</a></main>',user.role);
-  }else if(location.pathname==='/lookup') lookup(user.role);
-  else if(location.pathname==='/about') about(user.role);
+    else showAccessForm();
+  }else if(currentPath==='/lookup') lookup(user.role);
+  else if(currentPath==='/about') about(user.role);
   else await dashboard(user.role);
 }catch(error){
-  frame(`<main id="main" class="shell content"><h1>Dashboard unavailable</h1><p role="alert">${esc(message(error))}</p><a href="/">Return to dashboard</a></main>`);
+  frame(`<main id="main" class="shell content"><h1>Dashboard unavailable</h1><p role="alert">${esc(message(error))}</p><a href="/advocacy">Return to dashboard</a></main>`);
 }
